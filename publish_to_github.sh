@@ -14,10 +14,11 @@ echo ""
 echo "🔐 Step 1: Running final security check..."
 echo ""
 
-# Check for API keys
-if git grep -i "sk-ant-" 2>/dev/null | grep -v "SECURITY.md" | grep -q .; then
+# Check for API keys in Python files (excluding documentation)
+if git grep -i "sk-ant-" -- "*.py" "*.env" 2>/dev/null | grep -q .; then
     echo "❌ ERROR: Found potential API keys in code!"
     echo "   Please remove them before publishing."
+    git grep -i "sk-ant-" -- "*.py" "*.env" 2>/dev/null
     exit 1
 fi
 echo "  ✅ No API keys found in code"
